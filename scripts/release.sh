@@ -25,13 +25,13 @@ hardened_runtime=$([[ "$identity" == "-" ]] && echo NO || echo YES)
 
 xcodegen generate --quiet
 rm -rf build/Release dist
+# A subshell, not { }: zsh ignores errexit for a pipeline that ends in a brace group.
 xcodebuild -project Hostswright.xcodeproj -scheme Hostswright -configuration Release -derivedDataPath build/Release \
   CODE_SIGN_IDENTITY="$identity" DEVELOPMENT_TEAM="$team" OTHER_CODE_SIGN_FLAGS="--timestamp" \
   ENABLE_HARDENED_RUNTIME="$hardened_runtime" ARCHS=arm64 build 2>&1 \
-  | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
+  | (grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true)
 
 app="build/Release/Build/Products/Release/Hostswright.app"
-[[ -d "$app" ]] || { echo "Build failed" >&2; exit 1; }
 version=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$app/Contents/Info.plist")
 codesign --verify --deep --strict --verbose=2 "$app"
 
