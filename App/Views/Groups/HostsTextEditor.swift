@@ -179,7 +179,7 @@ final class LineNumberRulerView: NSRulerView {
         var lineNumber = lineNumber(at: visibleCharacters.location, in: text)
         var glyphIndex = visibleGlyphs.location
         var characterIndex = visibleCharacters.location
-        while characterIndex <= text.length {
+        while characterIndex < text.length {
             var lineRange = NSRange(location: 0, length: 0)
             let fragment = layoutManager.lineFragmentRect(forGlyphAt: glyphIndex, effectiveRange: &lineRange, withoutAdditionalLayout: true)
             let lineCharacters = layoutManager.characterRange(forGlyphRange: lineRange, actualGlyphRange: nil)
@@ -194,7 +194,7 @@ final class LineNumberRulerView: NSRulerView {
         }
         if text.length == 0 || text.character(at: text.length - 1) == 10 {
             let extra = layoutManager.extraLineFragmentRect
-            let number = text.length == 0 ? 1 : lineNumber + 1
+            let number = self.lineNumber(at: text.length, in: text)
             draw(number, at: extra.minY + inset - visibleRect.minY, height: max(extra.height, numberFont.pointSize + 6), isCurrent: number == selectedLine)
         }
     }
