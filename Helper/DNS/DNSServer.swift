@@ -24,8 +24,13 @@ final class DNSServer: Sendable {
         let udp = try makeListener(parameters: .udp)
         let tcp = try makeListener(parameters: .tcp)
         listeners.withLock { $0 = [udp, tcp] }
-        for listener in [udp, tcp] {
-            try await ready(listener)
+        do {
+            for listener in [udp, tcp] {
+                try await ready(listener)
+            }
+        } catch {
+            stop()
+            throw error
         }
         logger.notice("DNS server listening on 127.0.0.1:\(Self.port)")
     }

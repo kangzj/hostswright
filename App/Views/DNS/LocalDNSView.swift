@@ -9,10 +9,6 @@ struct LocalDNSView: View {
         Form {
             Section {
                 modeRow
-                if let error = dns.lastError {
-                    Label(error, systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.red)
-                }
             }
             if dns.isEnabled {
                 statusSection

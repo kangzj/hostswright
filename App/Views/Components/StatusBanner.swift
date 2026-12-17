@@ -23,6 +23,10 @@ struct StatusBanner: View {
             banner(symbol: "exclamationmark.triangle.fill", tint: .red, text: error) {
                 Button("Dismiss") { model.clearActionError() }
             }
+        } else if let error = model.dns.lastError {
+            banner(symbol: "exclamationmark.triangle.fill", tint: .red, text: "Local DNS: \(error)") {
+                Button("Dismiss") { model.dns.clearError() }
+            }
         } else if case .failed(let message) = model.sync.state {
             banner(symbol: "xmark.octagon.fill", tint: .red, text: "Could not update /etc/hosts: \(message)") {
                 Button("Try Again") { model.sync.reapply() }

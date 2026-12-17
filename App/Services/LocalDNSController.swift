@@ -91,6 +91,8 @@ final class LocalDNSController {
         await refreshStatus()
         if lastError != nil, settings.isEnabled, !status.isRunning {
             settings.isEnabled = false
+            // The helper already switched itself off when it could not start; re-sending that would clear the error.
+            applyTask?.cancel()
         }
         updatePolling()
     }
